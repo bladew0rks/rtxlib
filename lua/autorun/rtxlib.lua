@@ -1,4 +1,4 @@
 AddCSLuaFile()
-AddCSLuaFile("rtxlib/rtxlib.lua")
+AddCSLuaFile("rtxlib/init.lua")
 
-include("rtxlib/rtxlib.lua")
+include("rtxlib/init.lua")
