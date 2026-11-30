@@ -146,7 +146,7 @@ LRU.__index = LRU
 function DS.LRU(capacity)
     local head, tail = {}, {}
     head.next, tail.prev = tail, head
-    return setmetatable({ capacity = capacity, nodes = {}, n = 0, head = head, tail = tail }, LRU)
+    return setmetatable({ capacity = capacity, nodes = {}, n = 0, head = head, tail = tail, free = {}, freeN = 0 }, LRU)
 end
 
 local function Unlink(node)
@@ -177,28 +177,61 @@ function LRU:Set(key, value)
         return
     end
 
-    node = { key = key, value = value }
-    self.nodes[key] = node
-    PushFront(self, node)
-    self.n = self.n + 1
-
-    if self.n > self.capacity then
+    local evKey, evVal
+    if self.n >= self.capacity then
         local last = self.tail.prev
         Unlink(last)
-        self.nodes[last.key] = nil
-        self.n = self.n - 1
-        return last.key, last.value
+        evKey, evVal = last.key, last.value
+        self.nodes[evKey] = nil
+        node = last
+        node.key, node.value = key, value
+    else
+        local fn = self.freeN
+        if fn > 0 then
+            node = self.free[fn]
+            self.free[fn] = nil
+            self.freeN = fn - 1
+            node.key, node.value = key, value
+        else
+            node = { key = key, value = value }
+        end
+        self.n = self.n + 1
     end
+
+    self.nodes[key] = node
+    PushFront(self, node)
+    return evKey, evVal
 end
 
 function LRU:Remove(key)
     local node = self.nodes[key]
     if not node then return end
 
+    local val = node.value
     Unlink(node)
     self.nodes[key] = nil
     self.n = self.n - 1
-    return node.value
+    node.key, node.value, node.prev, node.next = nil, nil, nil, nil
+    local fn = self.freeN + 1
+    self.free[fn] = node
+    self.freeN = fn
+    return val
+end
+
+function LRU:Clear()
+    local node = self.head.next
+    local tail, free, fn = self.tail, self.free, self.freeN
+    while node ~= tail do
+        local nxt = node.next
+        node.key, node.value, node.prev, node.next = nil, nil, nil, nil
+        fn = fn + 1
+        free[fn] = node
+        node = nxt
+    end
+    self.freeN = fn
+    self.head.next, tail.prev = tail, self.head
+    for k in pairs(self.nodes) do self.nodes[k] = nil end
+    self.n = 0
 end
 
 function LRU:Count()

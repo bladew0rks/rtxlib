@@ -86,6 +86,14 @@ function Trove:Connect(signal, fn)
     return self:Add(signal:Connect(fn), "Disconnect")
 end
 
+function Trove:Task(fn, ...)
+    return self:Add(rtxlib.task.Spawn(fn, ...), "Cancel")
+end
+
+function Trove:Delay(seconds, fn, ...)
+    return self:Add(rtxlib.task.Delay(seconds, fn, ...), "Cancel")
+end
+
 function Trove:Model(model, renderGroup)
     local ent = ClientsideModel(model, renderGroup or RENDERGROUP_OPAQUE)
     if IsValid(ent) then self.items[#self.items + 1] = { "valid", ent } end

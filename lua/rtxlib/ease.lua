@@ -22,12 +22,20 @@ function EASE.Damp(cur, target, speed, dt)
 end
 
 function EASE.InQuad(t) return t * t end
-function EASE.OutQuad(t) return 1 - (1 - t) * (1 - t) end
-function EASE.InOutQuad(t) return t < 0.5 and 2 * t * t or 1 - (-2 * t + 2) ^ 2 / 2 end
+function EASE.OutQuad(t) local u = 1 - t return 1 - u * u end
+function EASE.InOutQuad(t)
+    if t < 0.5 then return 2 * t * t end
+    local u = -2 * t + 2
+    return 1 - u * u * 0.5
+end
 
 function EASE.InCubic(t) return t * t * t end
-function EASE.OutCubic(t) return 1 - (1 - t) ^ 3 end
-function EASE.InOutCubic(t) return t < 0.5 and 4 * t * t * t or 1 - (-2 * t + 2) ^ 3 / 2 end
+function EASE.OutCubic(t) local u = 1 - t return 1 - u * u * u end
+function EASE.InOutCubic(t)
+    if t < 0.5 then return 4 * t * t * t end
+    local u = -2 * t + 2
+    return 1 - u * u * u * 0.5
+end
 
 function EASE.InSine(t) return 1 - cos(t * pi / 2) end
 function EASE.OutSine(t) return sin(t * pi / 2) end
@@ -37,12 +45,12 @@ function EASE.InExpo(t) return t <= 0 and 0 or 2 ^ (10 * t - 10) end
 function EASE.OutExpo(t) return t >= 1 and 1 or 1 - 2 ^ (-10 * t) end
 
 function EASE.InCirc(t) return 1 - sqrt(1 - t * t) end
-function EASE.OutCirc(t) return sqrt(1 - (t - 1) ^ 2) end
+function EASE.OutCirc(t) local u = t - 1 return sqrt(1 - u * u) end
 
 local BACK = 1.70158
 
 function EASE.InBack(t) return (BACK + 1) * t * t * t - BACK * t * t end
-function EASE.OutBack(t) return 1 + (BACK + 1) * (t - 1) ^ 3 + BACK * (t - 1) ^ 2 end
+function EASE.OutBack(t) local u = t - 1 return 1 + (BACK + 1) * u * u * u + BACK * u * u end
 
 function EASE.InElastic(t)
     if t <= 0 or t >= 1 then return t <= 0 and 0 or 1 end

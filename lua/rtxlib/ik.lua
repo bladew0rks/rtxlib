@@ -57,8 +57,10 @@ function IK.Solve(ent, upperBone, lowerBone, endBone, target, pole, stretch)
     local lx, ly, lz, lw, jx, jy, jz, lsx, lsy, lsz = ReadBone(ikLower)
     local _, _, _, _, ex, ey, ez = ReadBone(ikEnd)
 
-    local upperLen = sqrt((jx - rx) ^ 2 + (jy - ry) ^ 2 + (jz - rz) ^ 2)
-    local lowerLen = sqrt((ex - jx) ^ 2 + (ey - jy) ^ 2 + (ez - jz) ^ 2)
+    local dx1, dy1, dz1 = jx - rx, jy - ry, jz - rz
+    local dx2, dy2, dz2 = ex - jx, ey - jy, ez - jz
+    local upperLen = sqrt(dx1 * dx1 + dy1 * dy1 + dz1 * dz1)
+    local lowerLen = sqrt(dx2 * dx2 + dy2 * dy2 + dz2 * dz2)
     if upperLen < 1e-4 or lowerLen < 1e-4 then return false end
 
     local px, py, pz

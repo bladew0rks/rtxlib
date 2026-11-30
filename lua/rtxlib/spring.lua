@@ -1,4 +1,4 @@
-local SPRING = rtxlib.spring
+local SPRING, EASE, QUAT = rtxlib.spring, rtxlib.ease, rtxlib.quat
 local sqrt, max, min, pi = math.sqrt, math.max, math.min, math.pi
 
 function SPRING.SmoothDamp(current, target, velocity, smoothTime, dt, maxSpeed)
@@ -27,6 +27,15 @@ function SPRING.SmoothDamp(current, target, velocity, smoothTime, dt, maxSpeed)
     end
 
     return out, velocity
+end
+
+function SPRING.SmoothDampAngle(current, target, velocity, smoothTime, dt, maxSpeed)
+    local delta = (target - current + 180) % 360 - 180
+    return SPRING.SmoothDamp(current, current + delta, velocity, smoothTime, dt, maxSpeed)
+end
+
+function SPRING.DampQuat(ax, ay, az, aw, bx, by, bz, bw, speed, dt)
+    return QUAT.Slerp(ax, ay, az, aw, bx, by, bz, bw, EASE.DampFactor(speed, dt))
 end
 
 local SPRING_STEP = 1 / 120

@@ -445,3 +445,24 @@ local function RotateOnto(x, y, z, w, fx, fy, fz, tx, ty, tz)
     return QuatMul(qx, qy, qz, qw, x, y, z, w)
 end
 QUAT.RotateOnto = RotateOnto
+
+local function QuatSwingTwist(x, y, z, w, ax, ay, az)
+    local dot = x * ax + y * ay + z * az
+    local tx, ty, tz, tw = ax * dot, ay * dot, az * dot, w
+    local len = sqrt(tx * tx + ty * ty + tz * tz + tw * tw)
+    if len < QUAT_EPSILON then
+        tx, ty, tz, tw = 0, 0, 0, 1
+    else
+        local inv = 1 / len
+        tx, ty, tz, tw = tx * inv, ty * inv, tz * inv, tw * inv
+    end
+    local sx, sy, sz, sw = QuatMul(x, y, z, w, -tx, -ty, -tz, tw)
+    return sx, sy, sz, sw, tx, ty, tz, tw
+end
+QUAT.SwingTwist = QuatSwingTwist
+
+function Quaternion:SwingTwist(axis)
+    local ax, ay, az = Unit(axis.x, axis.y, axis.z)
+    local sx, sy, sz, sw, tx, ty, tz, tw = QuatSwingTwist(self.X, self.Y, self.Z, self.W, ax, ay, az)
+    return NewQuat(sx, sy, sz, sw), NewQuat(tx, ty, tz, tw)
+end
