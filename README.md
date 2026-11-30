@@ -30,8 +30,10 @@ include("youraddon/vendor/rtxlib/init.lua")
 | `rtxlib.ik` | Two-bone IK on numbers or straight on an entity's bones |
 | `rtxlib.anim` | Cached lowercase `SequenceName` |
 | `rtxlib.net` | Quantized writes (fixed, range, flags, varuint, normals, positions, angles, quats), message `Schema`, chunked `SendLarge` |
+| `rtxlib.buf` | Binary `Reader`/`Writer` and bitstream (u8-f64, varint, strings, vec3, bit packing) |
 | `rtxlib.mdl` | Reads .mdl files: bones, sequences, events, includes |
 | `rtxlib.task` | Pooled coroutine scheduler: `Spawn`, `Defer`, `Delay`, `Wait`, `NextFrame`, `YieldIfOver`, `Cancel` |
+| `rtxlib.bench` | Micro-benchmarks (`Measure`, `Run`, `Compare`) and live zero-alloc scope profiler with HUD overlay |
 | `rtxlib.layout` | Immediate-mode Clay-style flexbox layout: sizing, flex-wrap, clipping/scrolling, floating overlays, hit testing, debug view |
 
 ## License
