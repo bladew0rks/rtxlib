@@ -1,7 +1,6 @@
 # rtxlib
 
-Low-allocation utility library for Garry's Mod. Most hot-path APIs operate on plain numbers or write into caller-provided tables/matrices instead of allocating `Vector`/`Angle`/`Matrix` objects.
-
+High performance somewhat general purpose utility library for Garry's Mod.
 ## Install
 
 Drop it into `garrysmod/addons`, or vendor `lua/rtxlib/` into your addon:
