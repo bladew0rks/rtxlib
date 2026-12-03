@@ -37,6 +37,7 @@ If another addon loads a newer copy, `rtxlib.VERSION` prevents older copies from
 | [`rtxlib.task`](docs/task.md) | Pooled coroutine scheduler and frame-time budgeting |
 | [`rtxlib.bench`](docs/bench.md) | Micro-benchmarks and live scope profiler with HUD overlay |
 | [`rtxlib.layout`](docs/layout.md) | Immediate-mode Clay-style flexbox layout |
+| [`rtxlib.goap`](docs/goap.md) | Regressive A* Goal-Oriented Action Planner |
 
 ## License
 

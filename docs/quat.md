@@ -32,6 +32,7 @@ Angles are degrees in `FromAngles`/`ToAngles` and radians in `AxisAngle`/`ToAxis
 | `ToRotationVector(x, y, z, w)` | `rx, ry, rz` | Axis scaled by angle |
 | `AngularVelocity(a..., b..., dt)` | `wx, wy, wz` | Rad/s from `a` to `b` over `dt` |
 | `Integrate(x, y, z, w, rx, ry, rz, dt)` | `x, y, z, w` | Integrates angular velocity |
+| `FromTo(ax, ay, az, bx, by, bz)` | `x, y, z, w` | Shortest-arc rotation from `a` to `b` |
 | `RotateOnto(x, y, z, w, fx, fy, fz, tx, ty, tz)` | `x, y, z, w` | Composes shortest rotation from `f` to `t` onto `q` |
 | `SwingTwist(x, y, z, w, ax, ay, az)` | `sx..sw, tx..tw` | Decomposes `q = swing * twist` around unit axis `a` |
 
@@ -44,6 +45,7 @@ Constructors:
 - `Quaternion.angles(ang)`
 - `Quaternion.lookRotation(forward, up)`
 - `Quaternion.matrix(mat)`
+- `Quaternion.fromTo(from, to)`
 - `Quaternion.IsQuaternion(value)`
 
 Supports `*` (quat or `Vector`), `^`, `-`, `==`, `tostring`, plus `:Unpack()`, `:Dot()`, `:Slerp()`, `:Nlerp()`, `:Angle()`, `:RotateTowards()`, `:ToMatrix(pos, out)`, `:ToAngles()`, `:ToAxisAngle()`, `:Inverse()`, `:Conjugate()`, `:Normalize()`, `:Magnitude()`, `:SqrMagnitude()`, `:Log()`, `:Exp()`, `:Pow()`, `:Difference()`, `:AngularVelocity()`, `:Integrate()`, `:Rotate()`, `:SwingTwist(axis)`.

@@ -37,11 +37,14 @@ rtxlib.bench.Draw(10, 10, 320, 16.67)
 | Function | Notes |
 |---|---|
 | `Begin(name)` / `End()` | Nested timing scopes; `End()` returns `elapsedMs, allocKB` |
+| `Count(name, delta)` | Adds `delta` (default `1`) to a named per-frame counter |
 | `Wrap(name, fn)` | Returns a wrapper that times `fn` |
 | `Frame()` | Commits current frame into rolling stats |
 | `AutoFrame(enabled, hookName)` | Hooks `Frame()` automatically (`PostRender` on client, `Think` on server) |
 | `Get(name)` | Returns `lastMs, avgMs, maxMs, lastCalls, avgAllocKB` |
+| `GetCount(name)` | Returns `last, avg` for a counter |
 | `Scopes()` | Returns `scopeList, count` |
+| `Counts()` | Returns `countList, count` |
 | `SetWindow(frames)` | Rolling window length (default `120`) |
 | `TrackAllocs(enabled)` | Enables live `collectgarbage("count")` tracking per scope (default `false`) |
 | `Reset(name)` | Resets one scope, or clears all scopes if `name` is `nil` |
